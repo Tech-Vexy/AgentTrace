@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../core" },
+    { "path": "../daemon" },
+    { "path": "../exporters/sentry" },
+    { "path": "../exporters/otlp" },
+    { "path": "../adapters/claude-code" },
+    { "path": "../adapters/cursor" },
+    { "path": "../adapters/codex" }
+  ],
+  "include": ["src/**/*.ts"]
+}

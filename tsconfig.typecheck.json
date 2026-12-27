@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "baseUrl": ".",
+    "paths": {
+      "@agenttrace/core": ["packages/core/src/index.ts"],
+      "@agenttrace/privacy": ["packages/privacy/src/index.ts"],
+      "@agenttrace/exporter-sentry": ["packages/exporters/sentry/src/index.ts"],
+      "@agenttrace/exporter-otlp": ["packages/exporters/otlp/src/index.ts"],
+      "@agenttrace/queue": ["packages/queue/src/index.ts"],
+      "@agenttrace/adapter-claude-code": ["packages/adapters/claude-code/src/index.ts"],
+      "@agenttrace/adapter-cursor": ["packages/adapters/cursor/src/index.ts"],
+      "@agenttrace/adapter-codex": ["packages/adapters/codex/src/index.ts"],
+      "@agenttrace/daemon": ["packages/daemon/src/index.ts"],
+      "@agenttrace/cli": ["packages/cli/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/*/src/**/*.ts",
+    "tests/**/*.ts"
+  ]
+}

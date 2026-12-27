@@ -1,0 +1,34 @@
+{
+  "name": "agenttrace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local, privacy-first OpenTelemetry instrumentation layer for AI coding agents",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/privacy",
+    "packages/exporters/sentry",
+    "packages/exporters/otlp",
+    "packages/queue",
+    "packages/adapters/claude-code",
+    "packages/adapters/cursor",
+    "packages/adapters/codex",
+    "packages/daemon",
+    "packages/cli"
+  ],
+  "scripts": {
+    "build": "tsc -b packages/core packages/privacy packages/exporters/sentry packages/exporters/otlp packages/queue packages/adapters/claude-code packages/adapters/cursor packages/adapters/codex packages/daemon packages/cli",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "node -e \"for (const p of ['packages/core/dist','packages/privacy/dist','packages/exporters/sentry/dist','packages/exporters/otlp/dist','packages/queue/dist','packages/adapters/claude-code/dist','packages/adapters/cursor/dist','packages/adapters/codex/dist','packages/daemon/dist','packages/cli/dist']) require('fs').rmSync(p,{recursive:true,force:true})\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

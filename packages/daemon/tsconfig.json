@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../core" },
+    { "path": "../privacy" },
+    { "path": "../queue" },
+    { "path": "../exporters/sentry" },
+    { "path": "../exporters/otlp" }
+  ],
+  "include": ["src/**/*.ts"]
+}
